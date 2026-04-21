@@ -1,0 +1,43 @@
+<view class="container">
+  <view class="card">
+    <view class="title">企业子账号</view>
+    <view class="subtle">权限：仅看上级母账号订单，仅可修改状态</view>
+  </view>
+
+  <view class="card">
+    <view class="row">
+      <view>
+        <view class="label">订单状态筛选</view>
+        <picker class="picker" mode="selector" range="{{statusOptions}}" range-key="label" value="{{statusIndex}}" bindchange="onStatusChange">
+          <view>{{statusOptions[statusIndex].label}}</view>
+        </picker>
+      </view>
+      <view>
+        <view class="label">订单负责人筛选</view>
+        <picker class="picker" mode="selector" range="{{ownerOptions}}" range-key="label" value="{{ownerIndex}}" bindchange="onOwnerChange">
+          <view>{{ownerOptions[ownerIndex].label}}</view>
+        </picker>
+      </view>
+    </view>
+    <button class="btn btn-ghost" bindtap="onLogout">退出登录</button>
+  </view>
+
+  <view class="card">
+    <view class="title" style="font-size: 30rpx;">订单列表</view>
+    <view wx:if="{{!orders.length}}" class="subtle">暂无订单</view>
+    <view wx:for="{{orders}}" wx:key="id" class="order-item">
+      <view style="margin-bottom: 8rpx;">
+        <text class="tag">{{item.statusLabel}}</text>
+        <text class="tag">负责人 {{item.ownerCode}}</text>
+      </view>
+      <view style="margin-bottom: 12rpx; white-space: pre-wrap;">{{item.content}}</view>
+      <image
+        wx:if="{{item.imageFileID}}"
+        src="{{item.imageFileID}}"
+        mode="aspectFill"
+        style="width: 100%; height: 220rpx; border-radius: 10rpx; margin-bottom: 12rpx;"
+      />
+      <button class="btn btn-primary" data-orderid="{{item.id}}" bindtap="onUpdateStatus">修改状态</button>
+    </view>
+  </view>
+</view>

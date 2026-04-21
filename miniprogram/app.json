@@ -1,0 +1,18 @@
+{
+  "pages": [
+    "pages/login/index",
+    "pages/platform/index",
+    "pages/orders-admin/index",
+    "pages/orders-sub/index",
+    "pages/create-order/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "中大通",
+    "navigationBarBackgroundColor": "#081a33",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#07162d",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

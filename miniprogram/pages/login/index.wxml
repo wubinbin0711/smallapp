@@ -1,0 +1,58 @@
+<view class="container">
+  <view class="card">
+    <view class="title">中大通 / 登录</view>
+    <view class="subtle" style="margin-bottom: 20rpx;">账号密码登录，权限由超级管理员控制</view>
+
+    <view class="label">账号</view>
+    <input class="input" placeholder="Account" data-field="account" value="{{account}}" bindinput="onInput" />
+
+    <view class="label">密码</view>
+    <input
+      class="input"
+      placeholder="Password"
+      password="{{true}}"
+      data-field="password"
+      value="{{password}}"
+      bindinput="onInput"
+    />
+
+    <view wx:if="{{error}}" class="error">{{error}}</view>
+    <button class="btn btn-primary" loading="{{loading}}" bindtap="onLogin">登录</button>
+    <button class="btn btn-ghost" bindtap="toggleBootstrap">初始化平台管理员</button>
+  </view>
+
+  <view wx:if="{{showBootstrap}}" class="card">
+    <view class="title" style="font-size: 30rpx;">初始化 PLATFORM_ADMIN</view>
+    <view class="label">Bootstrap Key</view>
+    <input
+      class="input"
+      data-field="bootstrapKey"
+      value="{{bootstrapKey}}"
+      bindinput="onInput"
+      placeholder="BOOTSTRAP_KEY"
+    />
+
+    <view class="label">平台管理员账号</view>
+    <input
+      class="input"
+      data-field="bootstrapAccount"
+      value="{{bootstrapAccount}}"
+      bindinput="onInput"
+      placeholder="platform_admin"
+    />
+
+    <view class="label">平台管理员密码</view>
+    <input
+      class="input"
+      data-field="bootstrapPassword"
+      value="{{bootstrapPassword}}"
+      bindinput="onInput"
+      password="{{true}}"
+      placeholder="至少6位"
+    />
+
+    <button class="btn btn-warning" loading="{{bootstrapLoading}}" bindtap="onBootstrapPlatform">
+      执行初始化
+    </button>
+  </view>
+</view>

@@ -1,0 +1,77 @@
+<view class="container">
+  <view class="card">
+    <view class="title">超级管理员控制台</view>
+    <view class="subtle">创建企业母账号/子账号，控制登录、改密、删除账号</view>
+  </view>
+
+  <view class="card">
+    <view class="title" style="font-size: 30rpx;">创建账号</view>
+    <view class="label">账号</view>
+    <input class="input" data-field="account" value="{{account}}" bindinput="onInput" placeholder="例如：admin001" />
+
+    <view class="label">密码</view>
+    <input
+      class="input"
+      data-field="password"
+      value="{{password}}"
+      bindinput="onInput"
+      password="{{true}}"
+      placeholder="至少6位"
+    />
+
+    <view class="label">账号角色</view>
+    <picker class="picker" mode="selector" range="{{roleOptions}}" range-key="label" value="{{roleIndex}}" bindchange="onRoleChange">
+      <view>{{roleOptions[roleIndex].label}}</view>
+    </picker>
+
+    <view wx:if="{{roleOptions[roleIndex].value === 'ADMIN'}}">
+      <view class="label">企业名称（创建企业母账号）</view>
+      <input class="input" data-field="tenantName" value="{{tenantName}}" bindinput="onInput" placeholder="例如：中大通企业A" />
+    </view>
+
+    <view wx:if="{{roleOptions[roleIndex].value === 'SUB_ACCOUNT'}}">
+      <view class="label">上级母账号</view>
+      <picker
+        class="picker"
+        mode="selector"
+        range="{{managerOptions}}"
+        range-key="account"
+        value="{{managerIndex}}"
+        bindchange="onManagerChange"
+      >
+        <view>{{managerOptions.length ? managerOptions[managerIndex].account : '暂无母账号可选'}}</view>
+      </picker>
+
+      <view class="label">负责人编号（ownerCode）</view>
+      <input class="input" data-field="ownerCode" value="{{ownerCode}}" bindinput="onInput" placeholder="默认 1" />
+    </view>
+
+    <button class="btn btn-primary" bindtap="onCreateUser">创建账号</button>
+    <button class="btn btn-ghost" bindtap="onLogout">退出登录</button>
+  </view>
+
+  <view class="card">
+    <view class="title" style="font-size: 30rpx;">账号列表</view>
+    <view wx:for="{{users}}" wx:key="id" class="user-item">
+      <view class="user-head">
+        <text>{{item.account}}</text>
+        <text class="tag">{{item.roleLabel}}</text>
+      </view>
+      <view class="subtle">密码：{{item.passwordPlain || '-'}}</view>
+      <view class="subtle">登录：{{item.allowLogin ? '允许' : '禁用'}}</view>
+
+      <view class="row" style="margin-top: 12rpx;">
+        <button
+          class="btn {{item.allowLogin ? 'btn-warning' : 'btn-primary'}}"
+          data-userid="{{item.id}}"
+          data-allowlogin="{{item.allowLogin}}"
+          bindtap="onToggleLogin"
+        >
+          {{item.allowLogin ? '禁用登录' : '启用登录'}}
+        </button>
+        <button class="btn btn-ghost" data-userid="{{item.id}}" bindtap="onChangePassword">改密码</button>
+        <button class="btn btn-danger" data-userid="{{item.id}}" bindtap="onDeleteUser">删除</button>
+      </view>
+    </view>
+  </view>
+</view>
